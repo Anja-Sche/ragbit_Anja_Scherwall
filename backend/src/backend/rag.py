@@ -21,10 +21,11 @@ rag_agent = Agent(
     output_type=RagResponse,
 )
 
+
 @rag_agent.tool_plain
 def retrieve_top_document(query: str) -> str:
     """
-    Vector rearch to match closest document to the query
+    vector search to match closest document to the query
     """
     results = vector_db["articles"].search(query=query).to_list()
 
