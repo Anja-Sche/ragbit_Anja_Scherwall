@@ -1,6 +1,6 @@
+from dotenv import load_dotenv
 from lancedb.embeddings import get_registry
 from lancedb.pydantic import LanceModel, Vector
-from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 load_dotenv()
@@ -15,10 +15,12 @@ class Article(LanceModel):
     filepath: str
     filename: str
     content: str = embedding_model.SourceField()
-    embedding: Vector(embedding_model.ndims()) = embedding_model.VectorField() # type: ignore
+    embedding: Vector(embedding_model.ndims()) = embedding_model.VectorField()  # type: ignore
+
 
 class Prompt(BaseModel):
     prompt: str = Field(description="prompt from user, if empty consider prompt as missing")
+
 
 class RagResponse(BaseModel):
     filename: str = Field(description="filename of the retrieved file without suffix")
