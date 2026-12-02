@@ -2,6 +2,11 @@ resource "azurerm_container_app_environment" "env" {
   name                = "${var.project_name}-cae"
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
+
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
 }
 
 resource "azurerm_container_app" "api" {
