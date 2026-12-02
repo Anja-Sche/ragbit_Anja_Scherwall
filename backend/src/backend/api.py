@@ -7,11 +7,12 @@ from backend.rag import rag_agent
 app = FastAPI()
 
 # in .env
-# LOGFIRE_TOKEN=....
+# LOGFIRE_TOKEN=...
 
 logfire.configure()
 logfire.instrument_pydantic_ai()
 logfire.instrument_fastapi(app)
+logfire.instrument_httpx()
 
 
 @app.post("/rag/query")
